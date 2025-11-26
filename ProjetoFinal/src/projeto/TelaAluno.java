@@ -1,4 +1,4 @@
-package Telas;
+package projeto;
 
 import java.awt.EventQueue;
 
@@ -56,7 +56,7 @@ public class TelaAluno extends JFrame {
 	 */
 	public TelaAluno() {
 		setTitle("Tela de Cadastro");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 557, 416);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -69,18 +69,18 @@ public class TelaAluno extends JFrame {
 		LblNome.setBounds(10, 11, 101, 14);
 		contentPane.add(LblNome);
 
-		JLabel lblIdade = new JLabel("Idade");
+		JLabel lblIdade = new JLabel("Data de nascimento");
 		lblIdade.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		lblIdade.setBounds(10, 36, 101, 14);
+		lblIdade.setBounds(10, 36, 109, 14);
 		contentPane.add(lblIdade);
 
 		TFNome = new JTextField();
-		TFNome.setBounds(108, 8, 109, 17);
+		TFNome.setBounds(128, 10, 109, 17);
 		contentPane.add(TFNome);
 		TFNome.setColumns(10);
 
 		TFId = new JTextField();
-		TFId.setBounds(108, 36, 109, 17);
+		TFId.setBounds(128, 35, 109, 17);
 		contentPane.add(TFId);
 		TFId.setColumns(10);
 
@@ -105,24 +105,24 @@ public class TelaAluno extends JFrame {
 		});
 
 		Tabela.setModel(new DefaultTableModel(new Object[][] {},
-				new String[] { "Nome", "Idade", "Turno", "Disciplina", "Estado Cívil" }));
+				new String[] { "Nome", "DT Nascimento", "Turno", "Extras", "Escolaridade" }));
 		scrollPane.setViewportView(Tabela);
 
-		JLabel LDisciplinas = new JLabel("Disciplinas");
+		JLabel LDisciplinas = new JLabel("Atividades extras");
 		LDisciplinas.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		LDisciplinas.setBounds(10, 146, 74, 14);
+		LDisciplinas.setBounds(10, 146, 101, 14);
 		contentPane.add(LDisciplinas);
 
-		JCheckBox cbProgramacao = new JCheckBox("Programação");
-		cbProgramacao.setBounds(83, 142, 110, 23);
+		JCheckBox cbProgramacao = new JCheckBox("Teatro");
+		cbProgramacao.setBounds(127, 143, 73, 23);
 		contentPane.add(cbProgramacao);
 
-		JCheckBox cbBancodeDados = new JCheckBox("Banco de Dados");
-		cbBancodeDados.setBounds(195, 142, 128, 23);
+		JCheckBox cbBancodeDados = new JCheckBox("Leitura");
+		cbBancodeDados.setBounds(202, 143, 80, 23);
 		contentPane.add(cbBancodeDados);
 
-		JCheckBox cbDesign = new JCheckBox("Design Gráfico");
-		cbDesign.setBounds(325, 142, 101, 23);
+		JCheckBox cbDesign = new JCheckBox("RPG");
+		cbDesign.setBounds(279, 143, 101, 23);
 		contentPane.add(cbDesign);
 
 		JLabel LTurno = new JLabel("Turno");
@@ -148,11 +148,11 @@ public class TelaAluno extends JFrame {
 		Botoes.add(rbNoturno);
 
 		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] { "Solteiro", "Casado", "Namorando" }));
+		comboBox.setModel(new DefaultComboBoxModel(new String[] {"Ensino Fundamental", "Ensino Médio"}));
 		comboBox.setBounds(108, 64, 109, 19);
 		contentPane.add(comboBox);
 
-		JLabel lblEstadoCivil = new JLabel("Estado cívil");
+		JLabel lblEstadoCivil = new JLabel("Escolaridade");
 		lblEstadoCivil.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		lblEstadoCivil.setBounds(10, 64, 89, 14);
 		contentPane.add(lblEstadoCivil);

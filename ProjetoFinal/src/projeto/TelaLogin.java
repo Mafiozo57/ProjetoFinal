@@ -45,10 +45,11 @@ public class TelaLogin extends JFrame {
 	 */
 	public TelaLogin() {
 		setTitle("Login");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		Escolha escolha = new Escolha();
 
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
@@ -77,6 +78,7 @@ public class TelaLogin extends JFrame {
 		            String Senha = PFSenha.getText().toString();
 		            if(email.equals(user) && Senha.equals(senha)) {
 		                JOptionPane.showMessageDialog(null, "Login realizado com sucesso!");
+		                escolha.setVisible(true);
 		            } else {
 		            	JOptionPane.showMessageDialog(null, "Credenciais inválidas");		            }
 			}
