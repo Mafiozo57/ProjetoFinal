@@ -23,9 +23,9 @@ public class Notas extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JTextField tfProduto;
-	private JTextField tfCor;
-	private JTextField tfQtde;
+	private JTextField tfNome;
+	private JTextField tfNota;
+	private JTextField tfId;
 	private JTable tabela;
 
 	DefaultTableModel tab;
@@ -71,20 +71,20 @@ public class Notas extends JFrame {
 		lblNewLabel_2.setBounds(24, 96, 45, 13);
 		contentPane.add(lblNewLabel_2);
 
-		tfProduto = new JTextField();
-		tfProduto.setBounds(106, 19, 96, 19);
-		contentPane.add(tfProduto);
-		tfProduto.setColumns(10);
+		tfNome = new JTextField();
+		tfNome.setBounds(106, 19, 96, 19);
+		contentPane.add(tfNome);
+		tfNome.setColumns(10);
 
-		tfCor = new JTextField();
-		tfCor.setBounds(106, 56, 96, 19);
-		contentPane.add(tfCor);
-		tfCor.setColumns(10);
+		tfNota = new JTextField();
+		tfNota.setBounds(106, 56, 96, 19);
+		contentPane.add(tfNota);
+		tfNota.setColumns(10);
 
-		tfQtde = new JTextField();
-		tfQtde.setBounds(106, 92, 96, 19);
-		contentPane.add(tfQtde);
-		tfQtde.setColumns(10);
+		tfId = new JTextField();
+		tfId.setBounds(106, 92, 96, 19);
+		contentPane.add(tfId);
+		tfId.setColumns(10);
 
 		JScrollPane scrollPane = new JScrollPane();
 
@@ -97,9 +97,9 @@ public class Notas extends JFrame {
 			public void mouseClicked(MouseEvent e) {
 
 				if (tabela.getSelectedRow() != -1) {
-					tfProduto.setText(tabela.getValueAt(tabela.getSelectedRow(), 0).toString());
-					tfQtde.setText(tabela.getValueAt(tabela.getSelectedRow(), 1).toString());
-					tfCor.setText(tabela.getValueAt(tabela.getSelectedRow(), 2).toString());
+					tfNome.setText(tabela.getValueAt(tabela.getSelectedRow(), 0).toString());
+					tfId.setText(tabela.getValueAt(tabela.getSelectedRow(), 1).toString());
+					tfNota.setText(tabela.getValueAt(tabela.getSelectedRow(), 2).toString());
 				} else {
 					JOptionPane.showMessageDialog(null, "Selecione um produto", "Aten��o", JOptionPane.WARNING_MESSAGE);
 				}
@@ -126,7 +126,7 @@ public class Notas extends JFrame {
 
 				tab = (DefaultTableModel) tabela.getModel();
 
-				Object[] camposTabela = { tfProduto.getText(), tfQtde.getText(), tfCor.getText() };
+				Object[] camposTabela = { tfNome.getText(), tfId.getText(), tfNota.getText() };
 
 				tab.addRow(camposTabela);
 
@@ -144,9 +144,9 @@ public class Notas extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 
 				if (tabela.getSelectedRow() != -1) {
-					tabela.setValueAt(tfProduto.getText(), tabela.getSelectedRow(), 0);
-					tabela.setValueAt(tfQtde.getText(), tabela.getSelectedRow(), 1);
-					tabela.setValueAt(tfCor.getText(), tabela.getSelectedRow(), 2);
+					tabela.setValueAt(tfNome.getText(), tabela.getSelectedRow(), 0);
+					tabela.setValueAt(tfId.getText(), tabela.getSelectedRow(), 1);
+					tabela.setValueAt(tfNota.getText(), tabela.getSelectedRow(), 2);
 				} else {
 					JOptionPane.showMessageDialog(null, "Selecione um produto", "Aten��o", JOptionPane.WARNING_MESSAGE);
 				}
@@ -181,11 +181,11 @@ public class Notas extends JFrame {
 	}
 
 	private void LimpaCampos() {
-		tfCor.setText("");
-		tfProduto.setText("");
-		tfQtde.setText("");
+		tfNota.setText("");
+		tfNome.setText("");
+		tfId.setText("");
 
-		tfProduto.requestFocus();
+		tfNome.requestFocus();
 	}
 	private static void addPopup(Component component, final JPopupMenu popup) {
 		component.addMouseListener(new MouseAdapter() {

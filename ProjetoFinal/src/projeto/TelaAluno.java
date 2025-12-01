@@ -108,22 +108,22 @@ public class TelaAluno extends JFrame {
 				new String[] { "Nome", "DT Nascimento", "Turno", "Extras", "Escolaridade" }));
 		scrollPane.setViewportView(Tabela);
 
-		JLabel LDisciplinas = new JLabel("Atividades extras");
-		LDisciplinas.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		LDisciplinas.setBounds(10, 146, 101, 14);
-		contentPane.add(LDisciplinas);
+		JLabel LAtvEx = new JLabel("Atividades extras");
+		LAtvEx.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		LAtvEx.setBounds(10, 146, 101, 14);
+		contentPane.add(LAtvEx);
 
-		JCheckBox cbProgramacao = new JCheckBox("Teatro");
-		cbProgramacao.setBounds(127, 143, 73, 23);
-		contentPane.add(cbProgramacao);
+		JCheckBox cbTeatro = new JCheckBox("Teatro");
+		cbTeatro.setBounds(127, 143, 73, 23);
+		contentPane.add(cbTeatro);
 
-		JCheckBox cbBancodeDados = new JCheckBox("Leitura");
-		cbBancodeDados.setBounds(202, 143, 80, 23);
-		contentPane.add(cbBancodeDados);
+		JCheckBox cbLeitura = new JCheckBox("Leitura");
+		cbLeitura.setBounds(202, 143, 80, 23);
+		contentPane.add(cbLeitura);
 
-		JCheckBox cbDesign = new JCheckBox("RPG");
-		cbDesign.setBounds(279, 143, 101, 23);
-		contentPane.add(cbDesign);
+		JCheckBox cbRPG = new JCheckBox("RPG");
+		cbRPG.setBounds(279, 143, 101, 23);
+		contentPane.add(cbRPG);
 
 		JLabel LTurno = new JLabel("Turno");
 		LTurno.setFont(new Font("Tahoma", Font.PLAIN, 12));
@@ -147,15 +147,15 @@ public class TelaAluno extends JFrame {
 		Botoes.add(rbMatutino);
 		Botoes.add(rbNoturno);
 
-		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] {"Ensino Fundamental", "Ensino Médio"}));
-		comboBox.setBounds(108, 64, 109, 19);
-		contentPane.add(comboBox);
+		JComboBox comboBoxEs = new JComboBox();
+		comboBoxEs.setModel(new DefaultComboBoxModel(new String[] {"Ensino Fundamental", "Ensino Médio"}));
+		comboBoxEs.setBounds(108, 64, 109, 19);
+		contentPane.add(comboBoxEs);
 
-		JLabel lblEstadoCivil = new JLabel("Escolaridade");
-		lblEstadoCivil.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		lblEstadoCivil.setBounds(10, 64, 89, 14);
-		contentPane.add(lblEstadoCivil);
+		JLabel lblEscolaridade = new JLabel("Escolaridade");
+		lblEscolaridade.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		lblEscolaridade.setBounds(10, 64, 89, 14);
+		contentPane.add(lblEscolaridade);
 
 		JButton btInserir = new JButton("Inserir");
 		btInserir.addActionListener(new ActionListener() {
@@ -171,16 +171,16 @@ public class TelaAluno extends JFrame {
 					radiobSelecionado = rbNoturno.getText();
 				}
 
-				if (cbProgramacao.isSelected()) {
-					checkbSelecionado = cbProgramacao.getText();
-				} else if (cbBancodeDados.isSelected()) {
-					checkbSelecionado = cbBancodeDados.getText();
+				if (cbTeatro.isSelected()) {
+					checkbSelecionado = cbTeatro.getText();
+				} else if (cbLeitura.isSelected()) {
+					checkbSelecionado = cbLeitura.getText();
 				} else {
-					checkbSelecionado = cbDesign.getText();
+					checkbSelecionado = cbRPG.getText();
 				}
 
 				Object[] camposTabela = { TFNome.getText(), TFId.getText(), radiobSelecionado, checkbSelecionado,
-						comboBox.getSelectedItem() };
+						comboBoxEs.getSelectedItem() };
 
 				tab.addRow(camposTabela);
 
@@ -200,13 +200,13 @@ public class TelaAluno extends JFrame {
 					Tabela.setValueAt(TFId.getText(), Tabela.getSelectedRow(), 1);
 					Tabela.setValueAt(Botoes, Tabela.getSelectedRow(), 2);
 					Tabela.setValueAt(checkbSelecionado, Tabela.getSelectedRow(), 3);
-					Tabela.setValueAt(comboBox.getSelectedItem(), Tabela.getSelectedRow(), 4);
-					if (cbProgramacao.isSelected()) {
-						Tabela.setValueAt(cbProgramacao.getText(), Tabela.getSelectedRow(), 3);
-					} else if (cbBancodeDados.isSelected()) {
-						Tabela.setValueAt(cbBancodeDados.getText(), Tabela.getSelectedRow(), 3);
-					} else if (cbDesign.isSelected()) {
-						Tabela.setValueAt(cbDesign.getText(), Tabela.getSelectedRow(), 3);
+					Tabela.setValueAt(comboBoxEs.getSelectedItem(), Tabela.getSelectedRow(), 4);
+					if (cbTeatro.isSelected()) {
+						Tabela.setValueAt(cbTeatro.getText(), Tabela.getSelectedRow(), 3);
+					} else if (cbLeitura.isSelected()) {
+						Tabela.setValueAt(cbLeitura.getText(), Tabela.getSelectedRow(), 3);
+					} else if (cbRPG.isSelected()) {
+						Tabela.setValueAt(cbRPG.getText(), Tabela.getSelectedRow(), 3);
 					}
 
 					if (rbVespertino.isSelected()) {
